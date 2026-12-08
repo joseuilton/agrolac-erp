@@ -1,0 +1,30 @@
+# AgroLac ERP — local development environment.
+#
+#   docker compose up -d db        # start PostgreSQL (schema + seeds on first start)
+#   docker compose down            # stop (data is kept in the "agrolac-pgdata" volume)
+#   docker compose down -v         # stop and ERASE the data (next start recreates everything)
+#
+# Connection string for .streamlit/secrets.toml / DATABASE_URL:
+#   postgresql://postgres:agrolac@localhost:5433/agrolac
+# Change the host port with AGROLAC_DB_PORT=5434 docker compose up -d db
+
+services:
+  db:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    image: agrolac-postgres:dev
+    container_name: agrolac-postgres
+    restart: unless-stopped
+    # Default Docker bridge (same as `docker run`): on some hosts the per-project network
+    # that Compose creates is not reachable from the host because of firewall rules.
+    network_mode: bridge
+    environment:
+      AGROLAC_SKIP_DEMO: ${AGROLAC_SKIP_DEMO:-0}
+    ports:
+      - "${AGROLAC_DB_PORT:-5433}:5432"
+    volumes:
+      - agrolac-pgdata:/var/lib/postgresql/data
+
+volumes:
+  agrolac-pgdata:

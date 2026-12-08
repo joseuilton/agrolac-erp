@@ -1,0 +1,25 @@
+[theme]
+base = "light"
+primaryColor = "#2E6B3F"
+backgroundColor = "#FBF8F1"
+secondaryBackgroundColor = "#F2ECDD"
+textColor = "#2B2A26"
+linkColor = "#2E6B3F"
+borderColor = "#E4DCCB"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "Inter, sans-serif"
+headingFont = "Fraunces, serif"
+
+[theme.sidebar]
+backgroundColor = "#F2ECDD"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = true
+
+[server]
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

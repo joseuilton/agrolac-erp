@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+*.log
+.DS_Store
+
+# Material de apoio local (fora do repositório)
+docs/
+CONVENTIONS.md
+/*.pdf
