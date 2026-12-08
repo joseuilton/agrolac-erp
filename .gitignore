@@ -11,3 +11,7 @@ __pycache__/
 docs/
 CONVENTIONS.md
 /*.pdf
+
+# Anotações locais com credenciais
+senha_*.txt
+*.secret.txt
